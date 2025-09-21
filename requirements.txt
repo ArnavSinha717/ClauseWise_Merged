@@ -1,0 +1,49 @@
+# ClauseWise - Legal Document AI Assistant
+# Compatible with Python 3.8, 3.9, 3.10, 3.11, 3.12
+# Tested on Python 3.10+ (recommended)
+
+# Core Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Frontend Framework  
+streamlit==1.28.1
+
+# Document Processing (Core - Required)
+pypdf==4.0.0                    # Required by LangChain PyPDFLoader
+PyPDF2==3.0.1                   # Fallback PDF reader
+python-multipart==0.0.6         # File upload support
+
+# Document Processing (Enhanced - Optional but Recommended)
+PyMuPDF==1.23.26                # Better PDF text extraction
+
+# LLM and AI Integration
+langchain==0.2.0               # Core LangChain framework
+langchain-google-genai==1.0.10  # Google Gemini integration
+langchain-community==0.2.0     # Community loaders (PyPDFLoader)
+langchain-huggingface==0.0.3    # HuggingFace embeddings integration
+google-generativeai     # Direct Google AI API
+
+# Vector Database and Embeddings
+chromadb==0.4.24                # Local vector database
+sentence-transformers==2.6.0    # Text embeddings model
+
+# Data Processing
+pandas==2.1.4                   # Data manipulation
+numpy==1.24.3                   # Numerical computing
+
+# Configuration and Environment
+python-dotenv==1.0.0            # Environment variable management
+
+# HTTP and Networking
+requests==2.31.0                # HTTP client
+aiofiles==23.2.1                # Async file operations
+
+# Security and Authentication (Optional)
+python-jose[cryptography]==3.3.0  # JWT tokens (if needed)
+
+# Development and Testing (Optional - uncomment if needed)
+# pytest==7.4.3                 # Testing framework
+# pytest-asyncio==0.21.1        # Async testing support
+# black==23.11.0                # Code formatting
+# flake8==6.1.0                 # Code linting
