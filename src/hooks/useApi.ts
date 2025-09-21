@@ -1,7 +1,9 @@
+// src/hooks/useApi.ts
 import { useCallback } from 'react';
 import { ApiResponse, Language } from '../types';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+const BACKEND_SECRET = import.meta.env.VITE_BACKEND_SECRET;
 
 export const useApi = () => {
   const makeRequest = useCallback(async <T>(
@@ -9,12 +11,21 @@ export const useApi = () => {
     options: RequestInit = {}
   ): Promise<ApiResponse<T>> => {
     try {
+      const headers = new Headers(options.headers);
+      
+      // Add the secret header for all endpoints except '/health'
+      if (endpoint !== '/health') {
+        headers.set('x-backend-secret', BACKEND_SECRET as string);
+      }
+      
+      // Set Content-Type for JSON bodies
+      if (options.body && typeof options.body === 'string' && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+      }
+
       const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
-        headers: {
-          'Content-Type': 'application/json',
-          ...options.headers,
-        },
+        headers,
       });
 
       if (response.ok) {
@@ -57,8 +68,13 @@ export const useApi = () => {
       const formData = new FormData();
       formData.append('file', file);
       
+      // Explicitly add secret key header for the upload endpoint
+      const headers = new Headers();
+      headers.set('x-backend-secret', BACKEND_SECRET as string);
+
       const response = await fetch(`${API_BASE_URL}/upload-document`, {
         method: 'POST',
+        headers,
         body: formData,
       });
 
